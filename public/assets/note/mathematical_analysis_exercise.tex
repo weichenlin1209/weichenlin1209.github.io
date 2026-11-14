@@ -348,15 +348,18 @@ If \(A\) and \(B\) are sets, prove that \(A \times B = \varnothing \iff A = \var
 \begin{solution}
 We prove both directions of the equivalence.
 
-\textbf{(\(\Leftarrow\))} Assume \(A = \varnothing\) or \(B = \varnothing\).
-If \(A = \varnothing\), then there exists no element \(x \in A\). Consequently, no ordered pair \((x, y)\) with \(x \in A\) and \(y \in B\) can be formed. Thus, \(A \times B = \varnothing\).
-Similarly, if \(B = \varnothing\), no element \(y \in B\) exists, yielding \(A \times B = \varnothing\).
+\textbf{(only if part)} $\text{Suppose } A \neq \emptyset \land B \neq \emptyset.$
+  \begin{align*}
+    &\exists a \in A, \, b \in B \text{ s.t. } (a, b) \in A \times B \quad (\rightarrow \leftarrow). \\
+    &\text{Hence, } A = \emptyset \lor B = \emptyset
+  \end{align*}
 
-\textbf{(\(\Rightarrow\))} We prove the contrapositive: if \(A \neq \varnothing\) and \(B \neq \varnothing\), then \(A \times B \neq \varnothing\).
-Since \(A \neq \varnothing\), there exists at least one element \(x \in A\).
-Since \(B \neq \varnothing\), there exists at least one element \(y \in B\).
-Thus, the ordered pair \((x, y)\) satisfies \(x \in A\) and \(y \in B\), which implies \((x, y) \in A \times B\).
-Hence, \(A \times B \neq \varnothing\).
+\textbf{(if part)} $\text{Suppose } A \times B \neq \emptyset.$
+\begin{align*}
+&\exists (a, b) \in A \times B \text{ s.t. } a \in A, \, b \in B \quad (\rightarrow \leftarrow, \quad \because A = \emptyset \text{ or } B = \emptyset) \\
+&\text{Hence, } A \times B = \emptyset
+\end{align*}
+
 
 Therefore, \(A \times B = \varnothing \iff A = \varnothing \text{ or } B = \varnothing\).
 \end{solution}
