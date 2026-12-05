@@ -21,8 +21,8 @@ export const site = {
   //  dark: '/images/bg-dark.webp',
   //},
 
-  // 首页右侧图片（public/ 下路径；文件不存在时自动隐藏）
-  homeImage: '/images/home.png',
+  // 首页右侧图片（public/ 下路径或 HTTP(S) URL；本地文件不存在时自动隐藏）
+  homeImage: 'https://gravatar.com/avatar/932e22160c9aeb41469a8c0ece40b38b0a62bd10598009d35a94e30dcb48b64d?v=1796433444000&size=256&d=initials',
   author: {
     name: 'Windson',
     github: 'weichenlin1209',

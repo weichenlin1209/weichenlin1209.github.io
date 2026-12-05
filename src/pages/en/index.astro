@@ -12,7 +12,7 @@ const posts = (await getCollection('blog_en', ({ data }) => !import.meta.env.PRO
   .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
 const pinned = posts.slice(0, 4);
 const recent = posts.slice(0, 6);
-const hasHomeImage = site.homeImage && fs.existsSync('public' + site.homeImage);
+const hasHomeImage = site.homeImage && (/^https?:\/\//i.test(site.homeImage) || fs.existsSync('public' + site.homeImage));
 
 const activity = Array.from({ length: 84 }, (_, index) => {
   const date = new Date();
