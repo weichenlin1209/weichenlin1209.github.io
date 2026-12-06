@@ -1,7 +1,7 @@
 ---
 title: Gogoro 快沒電了會發生什麼事呢？
 description: 半夜11點在路上當路霸的故事
-pubDate: "2026-12-05"
+pubDate: "2026-12-06"
 slug: gogoro_low_battery
 category: Life
 tags:
