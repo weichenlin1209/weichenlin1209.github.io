@@ -1,6 +1,6 @@
 ---
 import fs from 'node:fs';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SocialIcon from '../../components/SocialIcon.astro';
 import { ui, formatLongDate } from '../../i18n';
@@ -12,6 +12,8 @@ const posts = (await getCollection('blog_en', ({ data }) => !import.meta.env.PRO
   .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
 const pinned = posts.slice(0, 4);
 const recent = posts.slice(0, 6);
+const contactEntry = await getEntry('specs_en', 'contact');
+const contacts = (contactEntry?.data ?? []) as { name: string; icon: string; link: string }[];
 const hasHomeImage = site.homeImage && (/^https?:\/\//i.test(site.homeImage) || fs.existsSync('public' + site.homeImage));
 
 const activity = Array.from({ length: 84 }, (_, index) => {

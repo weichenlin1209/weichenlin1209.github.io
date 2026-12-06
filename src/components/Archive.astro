@@ -36,6 +36,14 @@ function formatMonthDay(dateStr: string) {
 const allTags = [...new Set(
   posts.flatMap((post) => post.data.tags ?? []),
 )].sort((a, b) => a.localeCompare(b));
+
+// 收集所有文章里出现过的唯一分类（用于归档页分类云）
+const allCategories = [...new Set(
+  posts.flatMap((post) => post.data.category ? [post.data.category] : []),
+)].sort((a, b) => a.localeCompare(b)).map((category) => ({
+  name: category,
+  count: posts.filter((post) => post.data.category === category).length,
+}));
 ---
 
 <div class="max-w-2xl mx-auto px-6 pt-24 pb-16">
@@ -54,9 +62,31 @@ const allTags = [...new Set(
            transition-colors"
   />
 
+  <!-- 分类卡片：显示文章数，单选过滤 -->
+  {allCategories.length > 0 && (
+    <div id="archive-categories" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+      {allCategories.map(({ name, count }) => (
+        <button
+          type="button"
+          data-category={name}
+          aria-pressed="false"
+          class="category-btn min-h-24 rounded-2xl border border-fg/8 bg-bg/80 backdrop-blur-xl
+                 shadow-lg shadow-black/5 p-4 flex flex-col items-start justify-between gap-3 text-left
+                 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-xl hover:shadow-black/10
+                 transition-all duration-300"
+        >
+          <span class="category-name font-semibold text-sm text-fg">{name}</span>
+          <span class="category-count text-xs text-fg/45">
+            {count} {lang === 'zh' ? '篇文章' : count === 1 ? 'post' : 'posts'}
+          </span>
+        </button>
+      ))}
+    </div>
+  )}
+
   <!-- 标签栏：自动收集所有文章标签，可多选 -->
   {allTags.length > 0 && (
-    <div id="archive-tags" class="flex flex-wrap gap-2 mt-4">
+    <div id="archive-tags" class="flex flex-wrap gap-2 mt-3">
       {allTags.map((tag) => (
         <button
           type="button"
@@ -135,6 +165,7 @@ const allTags = [...new Set(
                     href={`/${lang}/posts/${post.id}`}
                     data-title={post.data.title}
                     data-tags={(post.data.tags ?? []).join(' ')}
+                    data-category={post.data.category ?? ''}
                     class="archive-item flex items-baseline gap-4 text-base leading-relaxed
                            text-fg/50 hover:text-accent transition-colors duration-200"
                   >
@@ -161,18 +192,22 @@ const allTags = [...new Set(
   // ===== 归档搜索 + 多标签过滤（过滤现有 DOM，SEO 友好） =====
   const searchInput = document.getElementById('archive-search');
   const tagBar = document.getElementById('archive-tags');
+  const categoryCloud = document.getElementById('archive-categories');
   const items = Array.from(document.querySelectorAll('.archive-item'));
   const yearGroups = Array.from(document.querySelectorAll('.archive-year'));
   const emptyTip = document.getElementById('archive-empty');
 
   let query = '';
+  let selectedCategory = '';
   const selectedTags = new Set();
 
   function matches(item) {
     const title = (item.dataset.title || '').toLowerCase();
     const tags = (item.dataset.tags || '').toLowerCase();
+    const category = (item.dataset.category || '').toLowerCase();
     // 搜索词：命中标题或标签
     if (query && !title.includes(query) && !tags.includes(query)) return false;
+    if (selectedCategory && category !== selectedCategory) return false;
     // 多标签：文章必须包含所有已选标签
     for (const t of selectedTags) {
       if (!tags.includes(t)) return false;
@@ -204,6 +239,18 @@ const allTags = [...new Set(
     selectedTags.add(tag);
     btn.classList.remove('bg-fg/5', 'text-fg/60', 'border-fg/10');
     btn.classList.add('bg-accent', 'text-white', 'border-accent');
+  }
+
+  function setCategoryBtnSelected(btn, selected) {
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.classList.toggle('bg-accent', selected);
+    btn.classList.toggle('border-accent', selected);
+    btn.classList.toggle('bg-bg/80', !selected);
+    btn.classList.toggle('border-fg/8', !selected);
+    btn.querySelector('.category-name').classList.toggle('text-white', selected);
+    btn.querySelector('.category-name').classList.toggle('text-fg', !selected);
+    btn.querySelector('.category-count').classList.toggle('text-white/70', selected);
+    btn.querySelector('.category-count').classList.toggle('text-fg/45', !selected);
   }
 
   if (searchInput) {
@@ -240,5 +287,19 @@ const allTags = [...new Set(
         applyFilter();
       }
     }
+  }
+
+  if (categoryCloud) {
+    categoryCloud.addEventListener('click', (e) => {
+      const btn = e.target.closest('.category-btn');
+      if (!btn) return;
+      const category = (btn.dataset.category || '').toLowerCase();
+      const isSelected = selectedCategory === category;
+      selectedCategory = isSelected ? '' : category;
+      for (const categoryBtn of categoryCloud.querySelectorAll('.category-btn')) {
+        setCategoryBtnSelected(categoryBtn, !isSelected && categoryBtn === btn);
+      }
+      applyFilter();
+    });
   }
 </script>

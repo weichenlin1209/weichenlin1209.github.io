@@ -11,7 +11,7 @@ export const site = {
   url: 'https://www.windson.cc/',
 
   // 社交分享预览图（public/ 下）
-  ogImage: '/default-og-img.webp',
+  // ogImage: '/default-og-img.webp',
   ogSiteName: "Windson's Blog",
 
   // 背景图片：图片放 public/ 后填路径；light/dark 可各设一张，留空则用纯色背景
