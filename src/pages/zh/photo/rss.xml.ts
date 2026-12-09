@@ -85,7 +85,7 @@ export const GET: APIRoute = async (context) => {
     description: 'Windson 的相簿更新',
     site: new URL('/zh/photo/', siteUrl),
     items,
-    customData: `<language>zh-tw</language><atom:link href="${siteUrl}/zh/photo/rss.xml" rel="self" type="application/rss+xml" />`,
+    customData: `<language>zh-tw</language><atom:link href="${siteUrl}/zh/photo/rss.xml" rel="self" type="application/rss+xml" /><image><url>${new URL('/favicon.png', siteUrl).href}</url><title>${site.name} - 相簿</title><link>${siteUrl}/zh/photo/</link></image>`,
     xmlns: {
       atom: 'http://www.w3.org/2005/Atom',
       media: 'http://search.yahoo.com/mrss/',

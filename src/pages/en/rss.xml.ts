@@ -66,7 +66,7 @@ export const GET: APIRoute = async (context) => {
     description: site.locales.en.description,
     site: context.site ?? site.url,
     items,
-    customData: '<language>en</language>',
+    customData: `<language>en</language><image><url>${new URL('/favicon.png', siteUrl).href}</url><title>${site.name}</title><link>${siteUrl}</link></image>`,
     xmlns: { media: 'http://search.yahoo.com/mrss/' },
   });
 };
