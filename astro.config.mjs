@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import remarkSpoiler from './src/remark-spoiler.mjs';
+import remarkYouTube from './src/remark-youtube.mjs';
 import { unified } from '@astrojs/markdown-remark';
 import { site } from './src/site.config';
 
@@ -27,7 +28,7 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, remarkSpoiler],
+      remarkPlugins: [remarkMath, remarkSpoiler, remarkYouTube],
       rehypePlugins: [rehypeKatex],
     }),
   },
