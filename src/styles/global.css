@@ -173,6 +173,11 @@ html {
   border-radius: 0.25rem;
 }
 
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
 /* ||文字|| spoiler：移入或聚焦时显示内容 */
 .spoiler {
   color: transparent;
