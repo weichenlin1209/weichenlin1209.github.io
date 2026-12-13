@@ -148,6 +148,7 @@ const { title, description, pubDate, category, tags, cover, licenseName, license
         const a = document.createElement('a');
         a.href = '#' + id;
         a.className = 'text-sm text-fg/50 hover:text-accent transition-colors py-1 px-2 rounded-md border-l-2 border-transparent';
+        if (h.tagName === 'H2') a.classList.add('ml-4');
         a.dataset.target = id;
         a.textContent = h.textContent;
         toc.appendChild(a);
