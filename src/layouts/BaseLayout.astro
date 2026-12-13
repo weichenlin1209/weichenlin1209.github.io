@@ -200,6 +200,76 @@ function navClass(href: string) {
     </footer>
 
   <script>
+    // ===== Markdown 程式碼區塊複製按鈕 =====
+    const copyCodeLabels = document.documentElement.lang.startsWith('zh')
+      ? { copy: '複製', copied: '已複製', failed: '複製失敗' }
+      : { copy: 'Copy', copied: 'Copied', failed: 'Copy failed' };
+
+    function addCodeCopyButtons() {
+      document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+        if (pre.dataset.copyButton === 'true') return;
+        pre.dataset.copyButton = 'true';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-copy-button';
+        button.setAttribute('aria-label', copyCodeLabels.copy);
+        button.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+          </svg>
+          <span>${copyCodeLabels.copy}</span>
+        `;
+        pre.append(button);
+      });
+    }
+
+    async function copyText(text: string) {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.append(textarea);
+      textarea.select();
+      const copied = document.execCommand('copy');
+      textarea.remove();
+      if (!copied) throw new Error('Clipboard copy failed');
+    }
+
+    addCodeCopyButtons();
+    document.addEventListener('astro:page-load', addCodeCopyButtons);
+
+    document.addEventListener('click', async (event) => {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('.code-copy-button');
+      if (!button) return;
+
+      const code = button.closest('pre')?.querySelector('code')?.textContent;
+      if (code === undefined) return;
+
+      const label = button.querySelector('span');
+      try {
+        await copyText(code);
+        if (label) label.textContent = copyCodeLabels.copied;
+        button.setAttribute('aria-label', copyCodeLabels.copied);
+      } catch {
+        if (label) label.textContent = copyCodeLabels.failed;
+        button.setAttribute('aria-label', copyCodeLabels.failed);
+      }
+
+      window.setTimeout(() => {
+        if (!button.isConnected) return;
+        if (label) label.textContent = copyCodeLabels.copy;
+        button.setAttribute('aria-label', copyCodeLabels.copy);
+      }, 1800);
+    });
+
     // ===== 手机端汉堡菜单（事件委托 + 动态查询，切页后依然有效） =====
     let menuOpen = false;
 
