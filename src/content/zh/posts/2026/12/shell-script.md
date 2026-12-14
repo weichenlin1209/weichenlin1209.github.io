@@ -8,7 +8,6 @@ tags:
   - Linux
 cover: /assets/image/2025/12/picoCTF-SansAlpha/cover.webp
 licenseName: CC-BY-SA 4.0
-draft: true
 ---
 # 變數
 ## 一般變數
